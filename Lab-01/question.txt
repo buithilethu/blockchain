@@ -1,0 +1,24 @@
+
+Câu 1: SHA-256 Hash có độ dài bao nhiêu ký tự? Giải thích vì sao?
+- Độ dài: Mã SHA-256 có độ dài 64 ký tự ở định dạng hex (thập lục phân).
+- Giải thích: Thuật toán SHA-256 tạo ra một giá trị băm dài 256 bits. 
+  Vì mỗi ký tự hex đại diện cho 4 bits (2^4 =16), nên độ dài chuỗi hex sẽ là 256/4=64 ký tự.
+Câu 2: Tại sao thay đổi chỉ 1 ký tự trong dữ liệu gốc, mã Hash lại thay đổi hoàn toàn?
+- Đây được gọi là Hiệu ứng thác đổ (Avalanche Effect).
+- Các hàm băm mật mã được thiết kế để đảm bảo tính xáo trộn cực cao. Một thay đổi nhỏ ở đầu vào sẽ làm thay đổi 
+    phần lớn các bit trong quá trình tính toán toán học, dẫn đến một kết quả đầu ra hoàn toàn khác biệt để ngăn chặn việc dự đoán dữ liệu gốc.
+Câu 3: Nêu 3 tính chất của SHA-256 mà bạn đã quan sát được từ PHẦN 1 & 2.
+- Tính duy nhất (Deterministic): Cùng một dữ liệu đầu vào luôn cho ra cùng một mã hash giống hệt nhau (như input1 và input2).
+- Độ dài cố định: Bất kể dữ liệu đầu vào ngắn hay dài, kết quả SHA-256 luôn là 64 ký tự hex.
+- Tính một chiều (One-way): Từ mã hash, không thể suy ngược lại dữ liệu gốc ban đầu.
+Câu 4: Chữ ký số có tác dụng gì trong blockchain?
+- Có 3 tác dụng chính:
+ + Xác thực (Authentication): Chứng minh giao dịch thực sự đến từ người sở hữu ví (người giữ Private Key).
+ + Tính toàn vẹn (Integrity): Đảm bảo nội dung giao dịch (như số BTC) không bị chỉnh sửa sau khi đã ký
+    (nếu sửa 100 thành 1000 BTC, xác minh sẽ thất bại).
+ + Chống chối bỏ (Non-repudiation): Người gửi không thể phủ nhận việc mình đã thực hiện giao dịch vì chỉ họ mới có Private Key để tạo ra chữ ký đó.
+Câu 5: Tại sao Private Key không được chia sẻ? Nếu Private Key bị lộ sẽ như thế nào?
+- Tại sao không chia sẻ: Private Key giống như "chìa khóa vạn năng" hoặc mật khẩu tối thượng dùng để tạo chữ ký số và điều phối tài sản.
+- Hậu quả khi bị lộ: * Kẻ xấu có thể thay mặt bạn để ký các giao dịch giả mạo (như chuyển hết tiền từ ví của bạn sang ví khác).
+- Vì blockchain không có trung tâm quản lý (như ngân hàng), một khi tài sản đã bị chuyển đi 
+    bằng chữ ký hợp lệ từ Private Key bị lộ, bạn không thể lấy lại được tài sản.
